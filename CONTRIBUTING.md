@@ -16,7 +16,7 @@ npm test
 ```
 
 Runs the full suite (fixtures only — no model download, no network) and must
-pass. `npm test` builds first, then runs `node --test test/*.test.js`.
+pass. `npm test` builds first, then runs `node --test`.
 
 ## The standard for claims
 
