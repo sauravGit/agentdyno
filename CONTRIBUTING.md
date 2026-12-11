@@ -28,6 +28,10 @@ A grade claim additionally needs a real exam run: `dyno doctor` against a
 real model on real hardware. CI cannot do that (no GPU, no downloaded
 models), so say where the run happened.
 
+## Branches
+
+- Roadmap specs use the `specs/` prefix (e.g. `specs/spec-001-ci-hygiene`). Other work uses `feature/`.
+
 ## Pull requests
 
 - One item per PR. Small and reviewable.
