@@ -1,0 +1,33 @@
+name: CI
+
+# The gap this closes: tests previously ran only on release publish
+# (npm-publish.yml) and on release tags (test-streak-loop.yml). Nothing ran
+# on a pull request, so a PR could merge without any test run. This workflow
+# is the gate: build + test on every PR and every push to main, across OSes
+# and Node versions.
+#
+# It deliberately does NOT run model scenarios — CI runners have no GPU and
+# no downloaded models (see test-streak-loop.yml scope note). Real
+# pull+serve+doctor verification happens on real hardware.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
